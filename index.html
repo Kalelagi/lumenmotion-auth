@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumenMotion Bot — Official OAuth & App Info</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 32px 16px; display: flex; justify-content: center; }
+    .card { max-width: 640px; width: 100%; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    p { color: #cbd5e1; line-height: 1.6; }
+    .box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; word-break: break-all; font-family: ui-monospace, monospace; font-size: 0.9rem; margin: 12px 0; }
+    button { background: #38bdf8; color: #0f172a; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #7dd3fc; }
+    .links { margin-top: 24px; font-size: 0.9rem; }
+    a { color: #38bdf8; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LumenMotion Bot</h1>
+    <p>Automated short-form video creation and publishing assistant for LumenMotion.</p>
+
+    <div id="oauth-panel" class="hidden">
+      <h2>TikTok OAuth Callback</h2>
+      <p id="status-text">Authorization response received. Copy the full URL below and paste it into your terminal:</p>
+      <div id="full-url" class="box"></div>
+      <button id="copy-btn" type="button">Copy Full URL</button>
+    </div>
+
+    <div class="links">
+      <a href="./terms.html">Terms of Service</a> · <a href="./privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("code") || params.has("error")) {
+      const panel = document.getElementById("oauth-panel");
+      const fullUrlEl = document.getElementById("full-url");
+      const statusEl = document.getElementById("status-text");
+      panel.classList.remove("hidden");
+      fullUrlEl.textContent = window.location.href;
+      if (params.has("error")) {
+        statusEl.textContent = "Authorization returned an error: " + (params.get("error_description") || params.get("error"));
+      }
+      document.getElementById("copy-btn").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(window.location.href);
+        document.getElementById("copy-btn").textContent = "Copied!";
+      });
+    }
+  </script>
+</body>
+</html>
